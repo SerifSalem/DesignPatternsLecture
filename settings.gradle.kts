@@ -22,4 +22,4 @@ plugins {
 include(":app")
 include(":utils")
 
-rootProject.name = "FactoryPatterns_UnitConverter"
+rootProject.name = "OODD_Patterns"
