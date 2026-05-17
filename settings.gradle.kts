@@ -22,4 +22,4 @@ plugins {
 include(":app")
 include(":utils")
 
-rootProject.name = "QHO543_W11_Factory_UnitConverter"
+rootProject.name = "FactoryPatterns_UnitConverter"
