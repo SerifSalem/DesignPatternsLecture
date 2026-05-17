@@ -4,3 +4,4 @@ data class Student(
     val name: String,
     val courseId: Int
 )
+
