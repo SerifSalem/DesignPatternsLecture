@@ -6,11 +6,22 @@ plugins {
     // Apply the Application plugin to add support for building an executable JVM application.
     application
 }
+repositories {
+    mavenCentral()
+}
 
+
+val exposedVersion: String by project
 dependencies {
     // Project "app" depends on project "utils". (Project paths are separated with ":", so ":utils" refers to the top-level "utils" project.)
     implementation(project(":utils"))
+    implementation("org.xerial:sqlite-jdbc:3.51.0.0")
+
+    implementation("org.jetbrains.exposed:exposed-core:$exposedVersion")
+    implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
 }
+
+
 
 application {
     // Define the Fully Qualified Name for the application main class
