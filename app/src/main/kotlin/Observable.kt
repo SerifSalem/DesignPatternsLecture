@@ -8,3 +8,4 @@ interface Observable {
     // Notify all observers
     fun notifyObservers()
 }
+

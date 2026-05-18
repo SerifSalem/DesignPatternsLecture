@@ -5,3 +5,4 @@ interface Observer {
     // This method runs when the observable sends a notification
     fun update()
 }
+

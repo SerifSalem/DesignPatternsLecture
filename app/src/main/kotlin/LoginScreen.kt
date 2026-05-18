@@ -10,3 +10,4 @@ class LoginScreen {
         return readln()
     }
 }
+
