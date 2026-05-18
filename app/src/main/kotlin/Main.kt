@@ -1,25 +1,25 @@
 fun main() {
+    val loginHandler = LoginHandler()   // Create the observable object
+    val menu = Menu()                   // Create the observer object
+    val loginScreen = LoginScreen()     // Create the login screen object
 
-    // Define a reference variable 'convert1' to store a UnitConverter object or null
-    var converter1: UnitConverter?
-    // Define a reference variable 'convert2' to store a UnitConverter object or null
-    var converter2: UnitConverter?
+    // Subscribe the Menu observer to the LoginHandler observable
+    loginHandler.addObserver(menu)
 
-    // -----Metres to Feet Converter------
-    // Ask the factory to create the converter object
-    converter1 = ConverterFactory.getConverter("metres-feet")
+    // Display menu before login (Some options are disabled)
+    println("Before login:")
+    menu.showMenu()
 
-    converter1?.let {    // Use the converter if it exists
-        val metres = 10.0
-        println("$metres metres = ${it.convert(metres)} feet")
-    }
+    // Ask the user to enter username and password
+    val username = loginScreen.getUsername()
+    val password = loginScreen.getPassword()
 
-    // ----Celsius to Fahrenheit Converter------
-    // Ask the factory to create another converter object
-    converter2 =         ConverterFactory.getConverter("celsius-fahrenheit")
+    // Check login using entered details
+    // If login succeeds, observers are notified
+    loginHandler.login(username, password)
 
-    converter2?.let {    // Use the converter if it exists
-        val celsius = 25.0
-        println("$celsius Celsius = ${it.convert(celsius)} Fahrenheit")
-    }
+    // Display menu again after login
+    // Observer updates enable extra options
+    println("\nAfter login:")
+    menu.showMenu()
 }
